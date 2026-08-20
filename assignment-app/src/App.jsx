@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Home from "./Home";
 import Search from "./Search";
@@ -30,8 +30,8 @@ function App() {
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
           <div className="container-fluid">
             <div className="navbar-nav">
-              <Link className="nav-link" to="/">Home</Link>
-              <Link className="nav-link" to="/search">Search</Link>
+              <Link className="nav-link" to="/">User Behavior Dataset</Link>
+              <Link className="nav-link" to="/search">Search through dataset</Link>
             </div>
           </div>
         </nav>
@@ -40,7 +40,7 @@ function App() {
         {/* Main Content Area */}
         <div className="container mt-3">
           <Routes>
-            <Route path="/" element={<Home context={context} />} />
+            <Route path="/" element={<Home/>} />
             <Route path="/search" element={<Search context={context} />} />
           </Routes>
         </div>

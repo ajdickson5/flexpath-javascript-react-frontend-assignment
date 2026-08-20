@@ -6,17 +6,17 @@ const calculateStats = (data, key) => {
   const values = data
     .map((record) => parseFloat(record[key]))
     .filter((val) => !isNaN(val));
-  if (values.length === 0) return { average: "N/A", median: "N/A" };
+  if (values.length === 0) return { average: 0, median: 0 };
 
-  const average = (
+  const average = +(
     values.reduce((sum, val) => sum + val, 0) / values.length
   ).toFixed(2);
   const sortedValues = values.sort((a, b) => a - b);
   const mid = Math.floor(sortedValues.length / 2);
   const median =
     sortedValues.length % 2 !== 0
-      ? sortedValues[mid]
-      : ((sortedValues[mid - 1] + sortedValues[mid]) / 2).toFixed(2);
+      ? +sortedValues[mid].toFixed(2)
+      : +((sortedValues[mid - 1] + sortedValues[mid]) / 2).toFixed(2);
 
   return { average, median };
 };

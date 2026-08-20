@@ -1,10 +1,39 @@
-import { useState, useEffect, useCallback } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useCallback } from "react";
+import PropTypes from "prop-types";
 
 import DataFetchComponent from "./components/DataFetch";
 import Dropdown from "./components/Dropdown";
 import SearchBox from "./components/Searchbox";
 import StatsBoxes from "./components/StatsBoxes";
+
+Search.propTypes = {
+  context: PropTypes.shape({
+    searchTerm: PropTypes.string,
+    selectedOption: PropTypes.string,
+    stats: PropTypes.shape({
+      usage: PropTypes.shape({
+        average: PropTypes.number,
+        median: PropTypes.number,
+      }),
+      appCount: PropTypes.shape({
+        average: PropTypes.number,
+        median: PropTypes.number,
+      }),
+      screenTime: PropTypes.shape({
+        average: PropTypes.number,
+        median: PropTypes.number,
+      }),
+      age: PropTypes.shape({
+        average: PropTypes.number,
+        median: PropTypes.number,
+      }),
+      count: PropTypes.number,
+    }),
+    setSearchTerm: PropTypes.func.isRequired,
+    setSelectedOption: PropTypes.func.isRequired,
+    setStats: PropTypes.func.isRequired,
+  }).isRequired,
+};
 
 export default function Search({ context }) {
   const { searchTerm, selectedOption, stats, setSearchTerm, setSelectedOption, setStats } = context;
@@ -12,25 +41,6 @@ export default function Search({ context }) {
   const handleUpdateStats = useCallback((newStats) => {
     setStats(newStats);
   }, []); // 2. Empty array means this function never changes instances
-
-  //const handleRouteRedirect = () => {
-    // Navigate programmatically and pack your context variable along for the ride
-    // navigate('/', { 
-    //   context: { 
-    //     searchTerm,
-    //     selectedOption,
-    //     stats
-    //   } 
-    //});
-  //}
-
-  useEffect(() => {
-    console.log("Search term updated to:", searchTerm);
-  }, [searchTerm]);
-
-  useEffect(() => {
-    console.log("Selected option updated to:", selectedOption);
-  }, [selectedOption]);
 
   return (
     <div style={{ padding: "20px" }}>
@@ -68,3 +78,5 @@ export default function Search({ context }) {
     </div>
   );
 }
+
+
